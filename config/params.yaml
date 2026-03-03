@@ -1,0 +1,52 @@
+root_dir: "~/proyectos/Cloud-Ingestas-ADF/pipeline"
+
+defaults:
+  new_reference_name: "lks_adb_jc_pool"
+  new_parameters:
+    policyId:
+      value: "@pipeline().globalParameters.adb_jc_single_node_m['policyId']"
+      type: "Expression"
+    domain:
+      value: "@pipeline().globalParameters.adb_url_workspace"
+      type: "Expression"
+    workspaceResourceId:
+      value: "@pipeline().globalParameters.adb_workspace_id"
+      type: "Expression"
+    instancePoolId:
+      value: "@pipeline().globalParameters.adb_jc_single_node_m['poolId']"
+      type: "Expression"
+    newClusterNumOfWorker:
+      value: "@pipeline().globalParameters.adb_jc_single_node_m['numWorkers']"
+      type: "Expression"
+    newClusterVersion:
+      value: "@pipeline().globalParameters.adb_jc_single_node_m['clusterVersion']"
+      type: "Expression"
+
+pipelines:
+  - name: "PLP_ALARMA_PROACTIVA_INDIVIDUAL_FIJO"
+  - name: "DMPS_COMPUESTA_NO_ZIP"
+    exclude_activity_names: # Se pueden excluir actividades por nombre (ejemplo: si una pipeline tiene varias actividades del mismo tipo pero solo queremos parchear algunas)
+       - "script_ingesta_compuesta"
+  # Override por pipeline (si aplica)
+  - name: "PLP_EMERGENCIA_FONO"
+    override: # reemplaza los valores por defecto (si aplica)
+      new_reference_name: "lks_adb_jc_pool"
+      new_parameters:
+        policyId:
+          value: "@pipeline().globalParameters.adb_jc_single_node_s['policyId']"
+          type: "Expression"
+        domain:
+          value: "@pipeline().globalParameters.adb_url_workspace"
+          type: "Expression"
+        workspaceResourceId:
+          value: "@pipeline().globalParameters.adb_workspace_id"
+          type: "Expression"
+        instancePoolId:
+          value: "@pipeline().globalParameters.adb_jc_single_node_s['poolId']"
+          type: "Expression"
+        newClusterNumOfWorker:
+          value: "@pipeline().globalParameters.adb_jc_single_node_s['numWorkers']"
+          type: "Expression"
+        newClusterVersion:
+          value: "@pipeline().globalParameters.adb_jc_single_node_s['clusterVersion']"
+          type: "Expression"

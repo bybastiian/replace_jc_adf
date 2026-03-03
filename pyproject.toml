@@ -1,0 +1,10 @@
+[project]
+name = "replace-jc"
+version = "0.1.0"
+description = "Proyecto para reemplazar job clusters en masa de los pipelines de un data factory en json"
+authors = [ { name = "Bastian Lopez", email = "bastian.lopez@telefonica.com" } ]
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "pyyaml==6.0.3",
+]
